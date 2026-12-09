@@ -1,11 +1,10 @@
-
 # Lost & Found
 
 Ett konsolbaserat hanteringssystem för hittegods, utvecklat i Java inom kursen Grundläggande Java (MU26).
 
 ## Grupp 7
 
-### Föreslagen arbetsfördelning
+### Arbetsfördelning
 
 | Gruppmedlem | Ansvarsområde |
 |---|---|
@@ -13,7 +12,7 @@ Ett konsolbaserat hanteringssystem för hittegods, utvecklat i Java inom kursen 
 | Simon Svensson | Register, ArrayList, sökning och CRUD |
 | Dino Franzén | Menyer, Scanner, inloggning och felhantering |
 
-Arbetsfördelningen är ett preliminärt förslag och bekräftas gemensamt vid kickoff den 9 december.
+Arbetsfördelningen fastställdes gemensamt vid kickoff den 9 december 2026.
 
 Integration, testning och kodgranskning är gemensamma ansvarsområden. Arbetsfördelningen kan anpassas under projektets gång för att säkerställa en rimlig arbetsbelastning.
 
@@ -50,6 +49,16 @@ Vi bygger vidare på tidigare kunskaper inom agil mjukvaruutveckling och Git.
 
 Arbetssättet är Scrum-inspirerat och anpassas efter projektets behov.
 
+### Kommunikation och avstämningar
+
+Gruppen arbetar självständigt med löpande kommunikation via Discord.
+
+Korta avstämningsmöten genomförs vid behov. Nästa gemensamma avstämning är fredag den 11 december.
+
+Gruppmedlemmarna meddelar varandra via Discord när en Pull Request är redo för granskning eller när ett hinder uppstår som påverkar det gemensamma arbetet.
+
+Tekniska beslut som påverkar flera ansvarsområden stäms av gemensamt innan berörd funktionalitet implementeras.
+
 ## Projekttavla
 
 [Lost & Found – Kanban Board](https://github.com/users/simonvarmland/projects/3/views/1)
@@ -69,9 +78,13 @@ Gruppmedlemmarna uppdaterar status för sina egna arbetsuppgifter löpande.
 5. Bocka av acceptanskriterierna efter hand.
 6. Gör små, logiska commits under utvecklingen.
 7. Skapa en Pull Request när arbetet är redo för granskning.
-8. Referera till uppgiften i din Pull Request, exempelvis med `Closes #4`.
-9. Markera uppgiften som redo för granskning.
+8. Referera till arbetsuppgiften i din Pull Request:
+    - `Refs #4` när förändringen endast löser en del av uppgiften.
+    - `Closes #4` när hela uppgiften är färdig och ska stängas vid merge.
+9. Markera uppgiften som redo för granskning när hela uppgiften är redo.
 10. När samtliga acceptanskriterier är uppfyllda och relevant kod är godkänd och mergad markeras uppgiften som Done.
+
+En arbetsuppgift kan delas upp i flera commits och Pull Requests. Hela arbetsuppgiften behöver inte vara färdig för att en avgränsad förändring ska kunna granskas och mergas.
 
 Vid frågor eller hinder kommunicerar vi via Discord.
 
@@ -83,14 +96,14 @@ Aktuell status, prioritering och tilldelning hanteras i GitHub Projects.
 
 ### Objektmodell
 
-**Föreslagen ansvarig:** Johan Svensson
+**Ansvarig:** Johan Svensson
 
 - [#2 – Implement abstract item class](https://github.com/simonvarmland/lost-and-found/issues/2)
 - [#3 – Implement clothing and electronics subclasses](https://github.com/simonvarmland/lost-and-found/issues/3)
 
 ### Register och objekthantering
 
-**Föreslagen ansvarig:** Simon Svensson
+**Ansvarig:** Simon Svensson
 
 - [#4 – Implement item registry and display all items](https://github.com/simonvarmland/lost-and-found/issues/4)
 - [#5 – Implement field-based search](https://github.com/simonvarmland/lost-and-found/issues/5)
@@ -101,7 +114,7 @@ Aktuell status, prioritering och tilldelning hanteras i GitHub Projects.
 
 ### Menyer och användarinteraktion
 
-**Föreslagen ansvarig:** Dino Franzén
+**Ansvarig:** Dino Franzén
 
 - [#10 – Implement guest menu and application entry point](https://github.com/simonvarmland/lost-and-found/issues/10)
 - [#11 – Implement staff authentication and menu](https://github.com/simonvarmland/lost-and-found/issues/11)
@@ -117,13 +130,47 @@ Aktuell status, prioritering och tilldelning hanteras i GitHub Projects.
 - [#15 – Integrate and test all examination requirements](https://github.com/simonvarmland/lost-and-found/issues/15)
 - [#16 – Finalize documentation and submission readiness](https://github.com/simonvarmland/lost-and-found/issues/16)
 
+Gruppmedlemmarna prioriterar arbetsuppgifterna inom sina respektive ansvarsområden. Gemensamma arbetsuppgifter hanteras löpande under projektets gång.
+
 Registerfunktioner och användarinteraktion utvecklas i samarbete där ansvarsområdena överlappar.
 
 Backloggen är ett levande planeringsunderlag och uppdateras vid behov under projektets gång.
 
-## Sprintmål
+## Sprintmål och tidsplan
 
-Sprintarnas omfattning, mål och tidsramar fastställs gemensamt vid kickoff den 9 december.
+Projektets gemensamma deadlines fastställdes vid kickoff den 9 december 2026.
+
+### Sprint 1 – Grundversion
+
+**Period:** 9–11 december
+
+**Sprintmål:** En första fungerande och integrerad version av programmet.
+
+Arbetet fokuserar på projektstruktur, objektmodell, register, grundläggande menyfunktionalitet och integration.
+
+Gemensam avstämning genomförs fredag den 11 december.
+
+### Sprint 2 – Slutversion
+
+**Period:** 12–16 december
+
+**Sprintmål:** Ett komplett och integrerat program som uppfyller samtliga examinationskrav.
+
+Arbetet fokuserar på återstående funktionalitet, felhantering, integration och testning.
+
+### Sluttestning och inlämning
+
+| Datum | Målsättning |
+|---|---|
+| 9 december | Kickoff och utvecklingsstart |
+| 11 december | Första fungerande versionen och gemensam avstämning |
+| 16 december | Komplett slutversion |
+| 17–18 december | Sluttestning, buggrättningar och individuell reflektion |
+| 18 december, 23:59 | Officiell inlämningsdeadline |
+
+Arbetsuppgifter kan färdigställas och integreras tidigare än respektive deadline. Sprintmålen fungerar som gemensamma delmål och begränsar inte möjligheten att påbörja kommande arbetsuppgifter.
+
+Gemensamma arbetsuppgifter, kodgranskning och integration hanteras löpande under hela projektperioden.
 
 ## Git-arbetsflöde
 
@@ -141,6 +188,36 @@ Main är skyddad och kräver minst ett godkännande från en annan gruppmedlem i
 
 Samma regler gäller samtliga gruppmedlemmar, inklusive repository-ägaren.
 
+### Hämta senaste main inför en ny arbetsuppgift
+
+Kontrollera först att ditt pågående arbete är sparat och committat.
+
+Byt sedan till main och hämta senaste versionen:
+
+```bash
+git switch main
+git pull
+```
+
+Skapa därefter en branch för den nya arbetsuppgiften.
+
+### Hämta förändringar från main under utvecklingen
+
+När en annan gruppmedlems förändringar har mergats till main behöver vi ibland integrera dem i våra egna feature-branches.
+
+Kontrollera att du befinner dig i rätt feature-branch och att ditt eget arbete är committat.
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+Git fetch hämtar förändringar från GitHub utan att förändra våra arbetsfiler. Git merge integrerar därefter förändringarna från origin/main i den aktuella branchen.
+
+Vid eventuella merge conflicts granskar och löser vi konflikterna innan vi fortsätter utvecklingen.
+
+Testa alltid berörd funktionalitet efter att förändringarna har integrerats.
+
 ### Branch naming
 
 Exempel:
@@ -150,6 +227,7 @@ Exempel:
 - `feature/console-menu`
 - `fix/input-validation`
 - `docs/project-setup`
+- `docs/update-project-plan`
 
 ### Conventional Commits
 
@@ -176,7 +254,7 @@ En Issue kan innehålla flera commits. Acceptanskriterierna fungerar som stöd f
 
 ## Kodstandard
 
-Förslag på gemensam kodstandard:
+Gemensamma riktlinjer för projektet:
 
 - Klassnamn, metodnamn och variabler på engelska.
 - Kodkommentarer på engelska.
@@ -197,19 +275,35 @@ Kodgranskning följer principen:
 
 Granskningen fokuserar på funktionalitet, läsbarhet, kodkvalitet och examinationskrav.
 
+Vi granskar särskilt att förändringarna inte oavsiktligt tar bort befintlig kod, påverkar andra gruppmedlemmars funktionalitet eller introducerar nya fel.
+
+### Granskningsalternativ
+
+| Alternativ | Betydelse |
+|---|---|
+| Comment | Lämna feedback utan att godkänna eller begära ändringar |
+| Approve | Godkänn förändringarna |
+| Request changes | Begär ändringar innan förändringarna mergas |
+
+Vid begärda ändringar fortsätter utvecklaren att arbeta i samma branch. Nya commits som pushas till branchen uppdaterar automatiskt den befintliga Pull Requesten.
+
+Förändringarna granskas på nytt innan de godkänns och mergas.
+
 Varje gruppmedlem genomför minst en radbaserad code review under Files changed enligt examinationsinstruktionerna.
 
 ## Definition of Done
 
-Förslag på gemensamma kriterier för utvecklingsuppgifter:
+Gemensamma kriterier för färdigställda utvecklingsuppgifter:
 
 - Funktionen är implementerad.
 - Samtliga acceptanskriterier är uppfyllda.
 - Funktionen är testad.
 - Relevanta examinationskrav är uppfyllda.
-- Pull Request är granskad och godkänd.
+- Relevant kod är granskad och godkänd.
 - Koden är mergad till main.
 - Arbetsuppgiften är markerad som Done.
+
+En enskild Pull Request kan mergas innan hela arbetsuppgiften är färdig, förutsatt att förändringen är avgränsad, granskad och inte påverkar befintlig funktionalitet negativt.
 
 ## AI-granskning
 
@@ -221,11 +315,28 @@ Samtliga gruppmedlemmar ska kunna förklara den AI-genererade koden.
 
 ## Arkitektur
 
-Klassstruktur, konstruktorer och gemensamma metodsignaturer fastställs vid projektets uppstart och dokumenteras här.
+Objektmodellen utgör grunden för registerfunktionaliteten och användarinteraktionen.
+
+Utvecklingen sker stegvis, där objektmodell, register och menysystem integreras löpande.
+
+Klassstruktur, konstruktorer och gemensamma metodsignaturer dokumenteras här i takt med att de fastställs.
+
+## Utvecklingsmiljö
+
+- Java
+- IntelliJ IDEA
+- Git
+- GitHub
+- GitHub Projects
+- Discord
+
+Föreslagen gemensam Java-version är JDK 25 LTS. Eclipse Temurin rekommenderas vid behov av en ny JDK-installation.
+
+Java-versionen bekräftas gemensamt inom gruppen.
 
 ## Körinstruktioner
 
-Kompletteras när Java-versionen och projektstrukturen har fastställts.
+Kompletteras när Java-versionen och projektstrukturen har fastställts och en körbar version av programmet finns tillgänglig.
 
 ## Projektperiod
 
