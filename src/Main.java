@@ -1,17 +1,27 @@
 public class Main {
     public static void main(String[] args) {
 
-        Clothing jacket = new Clothing(1, "white Jacket", "Entrance", "L");
-        Clothing jacketB = new Clothing(2, "Black Jacket", "Entrance", "M");
-        Electronics phone = new Electronics(3, "Phone", "Library", "Apple");
-        Electronics phone2 = new Electronics(4, "Phone", "Library", "Samsung");
+        Clothing jacket = new Clothing("white Jacket", "Entrance", "L");
+        Clothing jacketB = new Clothing("Black Jacket", "Entrance", "M");
+        Electronics phone = new Electronics("Phone", "Library", "Apple");
+        Electronics phone2 = new Electronics("Phone", "Library", "Samsung");
 
-        System.out.println(jacket.getName() + " " + jacket.getLocation() + " " + jacket.getSize());
-        System.out.println(jacketB.getName() + " " + jacketB.getLocation() + " " + jacketB.getSize());
+        System.out.println("Klädesplagg: " + jacket.getName()
+                + ", plats: " + jacket.getLocation()
+                + ", storlek: " + jacket.getSize());
+
+        System.out.println("Klädesplagg: " + jacketB.getName()
+                + ", plats: " + jacketB.getLocation()
+                + ", storlek: " + jacketB.getSize());
+
+        System.out.println("Elektronik: " + phone.getName()
+                + ", plats: " + phone.getLocation()
+                + ", märke: " + phone.getBrand());
 
 
-        System.out.println(phone.getName() + " " + phone.getLocation() + " " + phone.getBrand());
-        System.out.println(phone2.getName() + " " + phone2.getLocation() + " " + phone2.getBrand());
+        System.out.println("Elektronik: " + phone2.getName()
+                + ", plats: " + phone2.getLocation()
+                + ", märke: " + phone2.getBrand());
 
     }
 }

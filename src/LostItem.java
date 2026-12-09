@@ -1,10 +1,11 @@
 public abstract class LostItem {
-    private int id;
+    private static int nextId = 1;
+    private final int id;
     private String name;
     private String location;
 
-    public LostItem(int id, String name, String location) {
-        this.id = id;
+    public LostItem(String name, String location) {
+        this.id = nextId++;
         this.name = name;
         this.location = location;
     }
