@@ -63,14 +63,14 @@ public class LostItemRegistry {
 
         for (LostItem item : items) {
 
-           String nameText = item.getName();
-           String locationText = item.getLocation();
+            String nameText = item.getName();
+            String locationText = item.getLocation();
 
-                   boolean nameMatches = nameText != null
-                           && nameText.toLowerCase().contains(text);
+            boolean nameMatches = nameText != null
+                    && nameText.toLowerCase().contains(text);
 
-                   boolean locationMatches = locationText != null
-                           && locationText.toLowerCase().contains(text);
+            boolean locationMatches = locationText != null
+                    && locationText.toLowerCase().contains(text);
 
             if (nameMatches || locationMatches) {
                 found = true;
@@ -140,7 +140,7 @@ public class LostItemRegistry {
 
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
-        items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
+        items.add(new Clothing("Carhartt mössa", "Entrén", "M"));
         items.add(new Electronics("Blå iPhone (15)", "Herrarnas omklädningsrum", "Apple"));
         items.add(new Electronics("Laptop (TravelMate TMP216)", "Cafét", "Acer"));
     }
