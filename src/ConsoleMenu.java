@@ -9,8 +9,29 @@ public class ConsoleMenu {
 
     public void start() {
         System.out.println("Välkommen till Lost & Found!");
-        printGuestMenu();
+        runGuestMenu();
         System.out.println("Programmet avslutas. Hej då!");
+    }
+
+    private void runGuestMenu() {
+        while(true) {
+            printGuestMenu();
+            String line = scanner.nextLine().strip();
+            int choice = Integer.parseInt(line);
+            if (choice == 1) {
+                System.out.println("Visa alla – kommer snart.");
+            } else if (choice == 2) {
+                System.out.println("Sök på namn – kommer snart.");
+            } else if (choice == 3) {
+                System.out.println("Fritextsök – kommer snart.");
+            } else if (choice == 4) {
+                System.out.println("Personalinloggning – byggs i nästa steg.");
+            } else if (choice == 5) {
+                break;
+            } else {
+                System.out.println("Det valet finns inte. Försök igen.");
+            }
+        }
     }
 
     private void printGuestMenu() {
