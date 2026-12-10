@@ -83,6 +83,20 @@ public class LostItemRegistry {
         }
     }
 
+    public LostItem findItemById(int id) {
+
+        for (LostItem item : items) {
+
+            int itemId = item.getId();
+
+            if (itemId == id) {
+                return item;
+            }
+        }
+
+        return null;
+    }
+
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
         items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
