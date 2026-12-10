@@ -1,5 +1,7 @@
 public class Main {
     public static void main(String[] args) {
+        ConsoleMenu menu = new ConsoleMenu();
+        menu.start();
 
         Clothing jacket = new Clothing("White Jacket", "Entrance", "L");
         Clothing jacketB = new Clothing("Black Jacket", "Entrance", "M");
