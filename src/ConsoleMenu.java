@@ -1,3 +1,4 @@
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class ConsoleMenu {
@@ -19,11 +20,11 @@ public class ConsoleMenu {
             String line = scanner.nextLine().strip();
             int choice = Integer.parseInt(line);
             if (choice == 1) {
-                System.out.println("Visa alla – kommer snart.");
+                handleShowAll();
             } else if (choice == 2) {
-                System.out.println("Sök på namn – kommer snart.");
+                handleSearchByName();
             } else if (choice == 3) {
-                System.out.println("Fritextsök – kommer snart.");
+                handleFreeTextSearch();
             } else if (choice == 4) {
                 System.out.println("Personalinloggning – byggs i nästa steg.");
             } else if (choice == 5) {
@@ -45,4 +46,23 @@ public class ConsoleMenu {
         System.out.print("Välj ett nummer: ");
     }
 
+    private void handleShowAll() {
+        System.out.println("--- ALla registrerade föremål---");
+        //TODO: Anropa registerhanterarens metod för att visa alla föremål
+        System.out.println("[PLACEHOLDER: Visar alla föremål från registret]");
+    }
+
+    private void handleSearchByName() {
+        System.out.println("Ange namn att söka efter");
+        String searchTerm = scanner.nextLine().strip();
+        //TODO: Anropa registerhanterarens sök-på-namn metod med searchTerm
+        System.out.println("[PLACEHOLDER: Söker på namn '" + searchTerm + "']");
+    }
+
+    private void handleFreeTextSearch() {
+        System.out.println("Ange sökord (namn eller fyndplats): ");
+        String searchTerm = scanner.nextLine().strip();
+        //TODO: Anropa registerhanterarens fritextsökning med searchTerm
+        System.out.println("[PLACEHOLDER: Fritextsöker efter '" + searchTerm + "']");
+    }
 }
