@@ -21,4 +21,24 @@ public abstract class LostItem {
     public String getLocation() {
         return location;
     }
+
+    public boolean setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return false;
+        }
+
+        this.name = name;
+        return true;
+    }
+
+    public boolean setLocation(String location) {
+        if (location == null || location.trim().isEmpty()) {
+            return false;
+        }
+
+        this.location = location;
+        return true;
+    }
+
+    public abstract void displayDetails();
 }

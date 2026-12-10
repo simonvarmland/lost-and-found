@@ -8,4 +8,13 @@ public class Clothing extends LostItem {
     public String getSize() {
         return size;
     }
+
+    @Override
+    public void displayDetails() {
+        System.out.println(
+                "ID: " + getId() +
+                        ", Namn: " + getName() +
+                        ", Fyndplats: " + getLocation() +
+                        ", Storlek: " + getSize());
+    }
 }

@@ -7,6 +7,16 @@ public class Electronics extends LostItem {
     }
 
     public String getBrand() {
+
         return brand;
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println(
+                "ID: " + getId() +
+                        ", Namn: " + getName() +
+                        ", Fyndplats: " + getLocation() +
+                        ", Märke: " + getBrand());
     }
 }
