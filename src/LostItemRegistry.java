@@ -50,6 +50,39 @@ public class LostItemRegistry {
         }
     }
 
+    public void searchByText(String text) {
+
+        if (text == null || text.isBlank()) {
+            System.out.println("Vänligen ange ett sökord.");
+            return;
+        }
+
+        boolean found = false;
+
+        text = text.toLowerCase();
+
+        for (LostItem item : items) {
+
+           String nameText = item.getName();
+           String locationText = item.getLocation();
+
+                   boolean nameMatches = nameText != null
+                           && nameText.toLowerCase().contains(text);
+
+                   boolean locationMatches = locationText != null
+                           && locationText.toLowerCase().contains(text);
+
+            if (nameMatches || locationMatches) {
+                found = true;
+                item.displayDetails();
+            }
+        }
+
+        if (!found) {
+            System.out.println("Inga sökresultat.");
+        }
+    }
+
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
         items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
