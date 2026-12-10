@@ -29,6 +29,27 @@ public class LostItemRegistry {
         }
     }
 
+    public void searchByLocation(String location) {
+
+        if (location == null || location.isBlank()) {
+            System.out.println("Vänligen ange en plats som ett sökord.");
+            return;
+        }
+
+        boolean found = false;
+
+        for (LostItem item : items) {
+            if (location.equalsIgnoreCase(item.getLocation())) {
+                found = true;
+                item.displayDetails();
+            }
+        }
+
+        if (!found) {
+            System.out.println("Inga sökresultat.");
+        }
+    }
+
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
         items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
