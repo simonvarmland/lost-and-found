@@ -97,6 +97,18 @@ public class LostItemRegistry {
         return null;
     }
 
+    public void removeItem(int id) {
+
+        LostItem item = findItemById(id);
+
+        if (item == null) {
+            System.out.println("Skriv ett giltigt ID.");
+        } else {
+            items.remove(item);
+            System.out.println("Objektet: " + item.getName() + " har tagits bort ur systemet.");
+        }
+    }
+
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
         items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
