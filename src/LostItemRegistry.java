@@ -109,6 +109,35 @@ public class LostItemRegistry {
         }
     }
 
+    public void editItem(int id, String name, String location) {
+        LostItem item = findItemById(id);
+
+        if (item == null) {
+            System.out.println("Föremålet existerar inte.");
+            return;
+        }
+
+        if (name != null) {
+            boolean nameUpdated = item.setName(name);
+
+            if (nameUpdated) {
+                System.out.println("Namnet ändrades till: " + item.getName());
+            } else {
+                System.out.println("Ogiltigt namn");
+            }
+        }
+
+        if (location != null) {
+            boolean locationUpdated = item.setLocation(location);
+
+            if (locationUpdated) {
+                System.out.println("Fyndplatsen ändrades till: " + item.getLocation());
+            } else {
+                System.out.println("Ogiltig fyndplats");
+            }
+        }
+    }
+
     private void initializeItems() {
         items.add(new Clothing("Levi's tröja", "Biblioteket", "L"));
         items.add(new Clothing( "Carhartt mössa", "Entrén", "M"));
