@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class ConsoleMenu {
     private final Scanner scanner;
     private final LostItemRegistry registry;
+    private static final String STAFF_PASSWORD = "admin";
 
     public ConsoleMenu(LostItemRegistry registry) {
         this.scanner = new Scanner(System.in);
@@ -27,7 +28,7 @@ public class ConsoleMenu {
             } else if (choice == 3) {
                 handleFreeTextSearch();
             } else if (choice == 4) {
-                System.out.println("Personalinloggning – byggs i nästa steg.");
+              handleStaffLogin();
             } else if (choice == 5) {
                 break;
             } else {
@@ -62,5 +63,16 @@ public class ConsoleMenu {
         System.out.print("Ange sökord (namn eller fyndplats): ");
         String searchTerm = scanner.nextLine().strip();
         registry.searchByText(searchTerm);
+    }
+
+    private void handleStaffLogin() {
+        System.out.println("Ange personallösenord");
+        String password = scanner.nextLine().strip();
+
+        if (password.equals(STAFF_PASSWORD)) {
+            System.out.println("Inloggning lyckades");
+        } else {
+            System.out.println("Fel lösenord. Åtkomst nekas");
+        }
     }
 }
