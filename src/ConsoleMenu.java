@@ -40,8 +40,8 @@ public class ConsoleMenu {
         System.out.println();
         System.out.println("=== Gästmeny ===");
         System.out.println("1. Visa alla föremål");
-        System.out.println("2. Sök på namn");
-        System.out.println("3. Fritextsök (namn och fyndplats)");
+        System.out.println("2. Sök på Fyndplats");
+        System.out.println("3. Fritextsök");
         System.out.println("4. Logga in som personal");
         System.out.println("5. Avsluta");
         System.out.print("Välj ett nummer: ");
