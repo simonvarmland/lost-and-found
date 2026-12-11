@@ -92,7 +92,7 @@ public class ConsoleMenu {
             } else if (choice == 4) {
                 handleEditItem();
             } else if (choice == 5) {
-                System.out.println("Ta bort föremål – kommer snart.");
+                handleRemoveItem();
             } else if (choice == 6) {
                 System.out.println("Loggar ut från personalläge...");
                 break;
@@ -158,5 +158,12 @@ public class ConsoleMenu {
         String newLocation = locationInput.isEmpty() ? null : locationInput;
 
         registry.editItem(id, newName, newLocation);
+    }
+
+    private void handleRemoveItem() {
+        handleShowAll();
+        System.out.print("Ange ID på föremålet du vill ta bort: ");
+        int id = Integer.parseInt(scanner.nextLine().strip());
+        registry.removeItem(id);
     }
 }
