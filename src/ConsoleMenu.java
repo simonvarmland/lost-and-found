@@ -1,11 +1,12 @@
-import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class ConsoleMenu {
     private final Scanner scanner;
+    private final LostItemRegistry registry;
 
-    public ConsoleMenu() {
+    public ConsoleMenu(LostItemRegistry registry) {
         this.scanner = new Scanner(System.in);
+        this.registry = registry;
     }
 
     public void start() {
