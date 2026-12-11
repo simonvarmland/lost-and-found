@@ -88,7 +88,7 @@ public class ConsoleMenu {
             } else if (choice == 2) {
                 handleFreeTextSearch();
             } else if (choice == 3) {
-                System.out.println("Lägg till föremål – kommer snart.");
+                handleAddItem();
             } else if (choice == 4) {
                 System.out.println("Ändra föremål – kommer snart.");
             } else if (choice == 5) {
@@ -112,5 +112,35 @@ public class ConsoleMenu {
         System.out.println("5. Ta bort föremål");
         System.out.println("6. Logga ut");
         System.out.print("Välj ett nummer: ");
+    }
+
+    private void handleAddItem() {
+        System.out.println("Vilken typ av föremål vill du lägga till?");
+        System.out.println("1. Kläder");
+        System.out.println("2. Elektronik");
+        System.out.print("Välj typ: ");
+        int type = Integer.parseInt(scanner.nextLine().strip());
+
+        if (type != 1 && type != 2) {
+            System.out.println("Ogiltigt val.");
+            return;
+        }
+
+        System.out.print("Namn: ");
+        String name = scanner.nextLine().strip();
+        System.out.print("Fyndplats: ");
+        String location = scanner.nextLine().strip();
+
+        if (type == 1) {
+            System.out.print("Storlek: ");
+            String size = scanner.nextLine().strip();
+            registry.addItem(new Clothing(name, location, size));
+            System.out.println("Klädesplagg tillagt!");
+        } else {
+            System.out.print("Märke: ");
+            String brand = scanner.nextLine().strip();
+            registry.addItem(new Electronics(name, location, brand));
+            System.out.println("Elektronik tillagd!");
+        }
     }
 }
