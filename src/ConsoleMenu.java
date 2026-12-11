@@ -90,7 +90,7 @@ public class ConsoleMenu {
             } else if (choice == 3) {
                 handleAddItem();
             } else if (choice == 4) {
-                System.out.println("Ändra föremål – kommer snart.");
+                handleEditItem();
             } else if (choice == 5) {
                 System.out.println("Ta bort föremål – kommer snart.");
             } else if (choice == 6) {
@@ -142,5 +142,21 @@ public class ConsoleMenu {
             registry.addItem(new Electronics(name, location, brand));
             System.out.println("Elektronik tillagd!");
         }
+    }
+
+    private void handleEditItem() {
+        handleShowAll();
+        System.out.print("Ange ID på föremålet du vill ändra: ");
+        int id = Integer.parseInt(scanner.nextLine().strip());
+
+        System.out.print("Nytt namn (tryck Enter för att hoppa över): ");
+        String nameInput = scanner.nextLine();
+        String newName = nameInput.isEmpty() ? null : nameInput;
+
+        System.out.print("Ny fyndplats (tryck Enter för att hoppa över): ");
+        String locationInput = scanner.nextLine();
+        String newLocation = locationInput.isEmpty() ? null : locationInput;
+
+        registry.editItem(id, newName, newLocation);
     }
 }
