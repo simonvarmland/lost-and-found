@@ -5,6 +5,14 @@ public abstract class LostItem {
     private String location;
 
     public LostItem(String name, String location) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Ogiltigt namn.");
+        }
+
+        if (location == null || location.isBlank()) {
+            throw new IllegalArgumentException("Ogiltig fyndplats.");
+        }
+
         this.id = nextId++;
         this.name = name;
         this.location = location;

@@ -3,6 +3,11 @@ public class Electronics extends LostItem {
 
     public Electronics(String name, String location, String brand) {
         super(name, location);
+
+        if (brand == null || brand.isBlank()) {
+            throw new IllegalArgumentException("Ogiltigt märke.");
+        }
+
         this.brand = brand;
     }
 
