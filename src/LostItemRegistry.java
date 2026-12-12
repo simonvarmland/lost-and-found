@@ -39,7 +39,8 @@ public class LostItemRegistry {
         boolean found = false;
 
         for (LostItem item : items) {
-            if (location.equalsIgnoreCase(item.getLocation())) {
+            if (item.getLocation() != null
+                    && item.getLocation().toLowerCase().contains(location.toLowerCase())) {
                 found = true;
                 item.displayDetails();
             }
