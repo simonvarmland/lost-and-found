@@ -3,8 +3,14 @@ public class Clothing extends LostItem {
 
     public Clothing(String name, String location, String size) {
         super(name, location);
+
+        if (size == null || size.isBlank()) {
+            throw new IllegalArgumentException("Ogiltig storlek.");
+        }
+
         this.size = size;
     }
+
     public String getSize() {
         return size;
     }
