@@ -143,8 +143,12 @@ public class ConsoleMenu {
         } else {
             System.out.print("Märke: ");
             String brand = scanner.nextLine().strip();
-            registry.addItem(new Electronics(name, location, brand));
-            System.out.println("Elektronik tillagd!");
+            try {
+                registry.addItem(new Electronics(name, location, brand));
+                System.out.println("Elektronik tillagd!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
