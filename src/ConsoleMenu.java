@@ -94,8 +94,6 @@ public class ConsoleMenu {
             } else if (choice == 5) {
                 handleRemoveItem();
             } else if (choice == 6) {
-                registry.showStatistics();
-            } else if (choice == 7) {
                 System.out.println("Loggar ut från personalläge...");
                 break;
             } else {
@@ -112,8 +110,7 @@ public class ConsoleMenu {
         System.out.println("3. Lägg till föremål");
         System.out.println("4. Ändra föremål");
         System.out.println("5. Ta bort föremål");
-        System.out.println("6. Visa statistik");
-        System.out.println("7. Logga ut");
+        System.out.println("6. Logga ut");
         System.out.print("Välj ett nummer: ");
     }
 

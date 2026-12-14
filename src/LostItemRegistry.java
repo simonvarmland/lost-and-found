@@ -145,22 +145,4 @@ public class LostItemRegistry {
         items.add(new Electronics("Blå iPhone (15)", "Herrarnas omklädningsrum", "Apple"));
         items.add(new Electronics("Laptop (TravelMate TMP216)", "Cafét", "Acer"));
     }
-
-    public void showStatistics() {
-        int clothingCount = 0;
-        int electronicsCount = 0;
-
-        for (LostItem item : items) {
-            if (item instanceof Clothing) {
-                clothingCount++;
-            } else if (item instanceof Electronics) {
-                electronicsCount++;
-            }
-        }
-
-        System.out.println("=== Statistik ===");
-        System.out.println("Totalt antal föremål: " + items.size());
-        System.out.println("Klädesplagg: " + clothingCount);
-        System.out.println("Elektronik: " + electronicsCount);
-    }
 }
