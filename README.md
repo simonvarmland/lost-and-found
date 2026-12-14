@@ -53,8 +53,10 @@ Arbetssättet är Scrum-inspirerat och anpassas efter projektets behov.
 
 Gruppen arbetar självständigt med löpande kommunikation via Discord.
 
-Korta avstämningsmöten genomförs vid behov. Nästa gemensamma avstämning är fredag den 11 december.
+Korta avstämningsmöten genomförs vid behov.
+Gemensamma avstämningar har planerats till den 11, 14 och 16 december.
 
+Aktuella mötestider kommuniceras via Discord.
 Gruppmedlemmarna meddelar varandra via Discord när en Pull Request är redo för granskning eller när ett hinder uppstår som påverkar det gemensamma arbetet.
 
 Tekniska beslut som påverkar flera ansvarsområden stäms av gemensamt innan berörd funktionalitet implementeras.
@@ -315,28 +317,73 @@ Samtliga gruppmedlemmar ska kunna förklara den AI-genererade koden.
 
 ## Arkitektur
 
-Objektmodellen utgör grunden för registerfunktionaliteten och användarinteraktionen.
+Programmet är uppdelat i sex klasser med tydliga ansvarsområden. Objektmodellen, registerhanteringen och användarinteraktionen är separerade för att göra koden lättare att förstå, testa och vidareutveckla.
 
-Utvecklingen sker stegvis, där objektmodell, register och menysystem integreras löpande.
+### Klassöversikt
 
-Klassstruktur, konstruktorer och gemensamma metodsignaturer dokumenteras här i takt med att de fastställs.
+| Klass | Ansvarsområde |
+|---|---|
+| `Main` | Programmets startpunkt. Skapar registret och startar menysystemet. |
+| `ConsoleMenu` | Hanterar menyer, användarinmatning och personalinloggning. |
+| `LostItemRegistry` | Hanterar registrering, visning, sökning, redigering och borttagning av föremål. |
+| `LostItem` | Abstrakt superklass med gemensamma egenskaper och metoder för hittegods. |
+| `Clothing` | Subklass som representerar klädesplagg med storlek. |
+| `Electronics` | Subklass som representerar elektronikprodukter med märke. |
+|       |               |
+|       |               |
+
+### Klassdiagram
+
+```mermaid
+classDiagram
+    Main ..> ConsoleMenu : skapar
+    Main ..> LostItemRegistry : skapar
+    ConsoleMenu --> LostItemRegistry : använder
+    LostItemRegistry --> LostItem : lagrar
+    Clothing --|> LostItem : ärver
+    Electronics --|> LostItem : ärver
+```
+
+### Objektorienterade principer
+
+- **Arv:** `Clothing` och `Electronics` ärver gemensamma egenskaper och metoder från `LostItem`.
+- **Abstraktion:** `LostItem` definierar den abstrakta metoden `displayDetails()`.
+- **Inkapsling:** Instansvariabler skyddas med `private` och hanteras genom konstruktorer, getters och setters.
+- **Polymorfism:** Registret lagrar olika föremålstyper i en gemensam `List<LostItem>` och anropar respektive objekts implementation av `displayDetails()`.
+
+### Datalagring
+
+Föremålen lagras i en `ArrayList` under programmets körning. Vid programstart skapas fyra förregistrerade föremål.
+
+Programmet använder ingen databas. Förändringar sparas därför inte mellan programkörningar.
 
 ## Utvecklingsmiljö
 
-- Java
+- Java 25 (JDK 25 LTS)
 - IntelliJ IDEA
 - Git
 - GitHub
 - GitHub Projects
 - Discord
 
-Föreslagen gemensam Java-version är JDK 25 LTS. Eclipse Temurin rekommenderas vid behov av en ny JDK-installation.
-
-Java-versionen bekräftas gemensamt inom gruppen.
+Projektet utvecklas med JDK 25 LTS.
+Eclipse Temurin rekommenderas vid behov av en ny JDK-installation.
 
 ## Körinstruktioner
 
-Kompletteras när Java-versionen och projektstrukturen har fastställts och en körbar version av programmet finns tillgänglig.
+Projektet kräver JDK 25.
+
+Klona projektet:
+
+```bash
+git clone https://github.com/simonvarmland/lost-and-found.git
+```
+
+Öppna projektet i IntelliJ IDEA och kör `Main.java`.
+
+### Personalinloggning
+
+Lösenord: `admin`
 
 ## Projektperiod
 
