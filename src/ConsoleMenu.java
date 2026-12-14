@@ -134,8 +134,12 @@ public class ConsoleMenu {
         if (type == 1) {
             System.out.print("Storlek: ");
             String size = scanner.nextLine().strip();
-            registry.addItem(new Clothing(name, location, size));
-            System.out.println("Klädesplagg tillagt!");
+            try {
+                registry.addItem(new Clothing(name, location, size));
+                System.out.println("Klädesplagg tillagt!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         } else {
             System.out.print("Märke: ");
             String brand = scanner.nextLine().strip();
