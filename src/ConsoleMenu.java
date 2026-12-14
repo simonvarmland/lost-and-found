@@ -174,4 +174,13 @@ public class ConsoleMenu {
         int id = Integer.parseInt(scanner.nextLine().strip());
         registry.removeItem(id);
     }
+
+    private int readNumber() {
+        String line = scanner.nextLine().strip();
+        try {
+            return Integer.parseInt(line);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
 }
