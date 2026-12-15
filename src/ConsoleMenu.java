@@ -19,8 +19,7 @@ public class ConsoleMenu {
     private void runGuestMenu() {
         while(true) {
             printGuestMenu();
-            String line = scanner.nextLine().strip();
-            int choice = Integer.parseInt(line);
+            int choice = readNumber();
             if (choice == 1) {
                 handleShowAll();
             } else if (choice == 2) {
