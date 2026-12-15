@@ -170,7 +170,7 @@ public class ConsoleMenu {
     private void handleRemoveItem() {
         handleShowAll();
         System.out.print("Ange ID på föremålet du vill ta bort: ");
-        int id = Integer.parseInt(scanner.nextLine().strip());
+        int id = readNumber();
         registry.removeItem(id);
     }
 
