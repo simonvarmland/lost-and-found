@@ -79,8 +79,7 @@ public class ConsoleMenu {
     private void runStaffMenu() {
         while (true) {
             printStaffMenu();
-            String line = scanner.nextLine().strip();
-            int choice = Integer.parseInt(line);
+            int choice = readNumber();
 
             if (choice == 1) {
                 handleShowAll();
