@@ -19,8 +19,7 @@ public class ConsoleMenu {
     private void runGuestMenu() {
         while(true) {
             printGuestMenu();
-            String line = scanner.nextLine().strip();
-            int choice = Integer.parseInt(line);
+            int choice = readNumber();
             if (choice == 1) {
                 handleShowAll();
             } else if (choice == 2) {
@@ -80,8 +79,7 @@ public class ConsoleMenu {
     private void runStaffMenu() {
         while (true) {
             printStaffMenu();
-            String line = scanner.nextLine().strip();
-            int choice = Integer.parseInt(line);
+            int choice = readNumber();
 
             if (choice == 1) {
                 handleShowAll();
@@ -122,7 +120,7 @@ public class ConsoleMenu {
         System.out.println("1. Kläder");
         System.out.println("2. Elektronik");
         System.out.print("Välj typ: ");
-        int type = Integer.parseInt(scanner.nextLine().strip());
+        int type = readNumber();
 
         if (type != 1 && type != 2) {
             System.out.println("Ogiltigt val.");
@@ -137,20 +135,28 @@ public class ConsoleMenu {
         if (type == 1) {
             System.out.print("Storlek: ");
             String size = scanner.nextLine().strip();
-            registry.addItem(new Clothing(name, location, size));
-            System.out.println("Klädesplagg tillagt!");
+            try {
+                registry.addItem(new Clothing(name, location, size));
+                System.out.println("Klädesplagg tillagt!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         } else {
             System.out.print("Märke: ");
             String brand = scanner.nextLine().strip();
-            registry.addItem(new Electronics(name, location, brand));
-            System.out.println("Elektronik tillagd!");
+            try {
+                registry.addItem(new Electronics(name, location, brand));
+                System.out.println("Elektronik tillagd!");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
     private void handleEditItem() {
         handleShowAll();
         System.out.print("Ange ID på föremålet du vill ändra: ");
-        int id = Integer.parseInt(scanner.nextLine().strip());
+        int id = readNumber();
 
         System.out.print("Nytt namn (tryck Enter för att hoppa över): ");
         String nameInput = scanner.nextLine();
@@ -166,7 +172,16 @@ public class ConsoleMenu {
     private void handleRemoveItem() {
         handleShowAll();
         System.out.print("Ange ID på föremålet du vill ta bort: ");
-        int id = Integer.parseInt(scanner.nextLine().strip());
+        int id = readNumber();
         registry.removeItem(id);
+    }
+
+    private int readNumber() {
+        String line = scanner.nextLine().strip();
+        try {
+            return Integer.parseInt(line);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 }
