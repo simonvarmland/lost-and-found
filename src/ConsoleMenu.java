@@ -154,7 +154,7 @@ public class ConsoleMenu {
     private void handleEditItem() {
         handleShowAll();
         System.out.print("Ange ID på föremålet du vill ändra: ");
-        int id = Integer.parseInt(scanner.nextLine().strip());
+        int id = readNumber();
 
         System.out.print("Nytt namn (tryck Enter för att hoppa över): ");
         String nameInput = scanner.nextLine();
