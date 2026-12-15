@@ -118,7 +118,7 @@ public class ConsoleMenu {
         System.out.println("1. Kläder");
         System.out.println("2. Elektronik");
         System.out.print("Välj typ: ");
-        int type = Integer.parseInt(scanner.nextLine().strip());
+        int type = readNumber();
 
         if (type != 1 && type != 2) {
             System.out.println("Ogiltigt val.");
